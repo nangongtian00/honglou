@@ -1,0 +1,79 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>迴梦红楼——古籍经典《红楼梦》可视化交互网页</title>
+<style>
+html, body { margin: 0; padding: 0; height: 100%; background: #1a1412; overflow: hidden; }
+#view {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  border: 0; display: block; background: #1a1412; z-index: 1;
+}
+
+/* 推门开屏（放在外壳层，点「推开」这一下同时把音乐带起来） */
+.door-screen {
+  position: fixed; inset: 0; z-index: 900;
+  display: flex; justify-content: center; align-items: center;
+  transition: opacity 1s ease, visibility 1s;
+}
+.door-screen.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.door-left, .door-right {
+  position: absolute; top: 0; width: 50%; height: 100%;
+  overflow: hidden; background: #2a0e0e;
+  transition: transform 1.8s cubic-bezier(.77,0,.18,1);
+}
+.door-left img, .door-right img {
+  width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;
+}
+.door-left { left: 0; transform-origin: left; }
+.door-right { right: 0; transform-origin: right; }
+.door-open .door-left { transform: translateX(-100%) rotateY(-20deg); }
+.door-open .door-right { transform: translateX(100%) rotateY(20deg); }
+.enter-btn {
+  position: relative; z-index: 2;
+  padding: 14px 36px; border: 2px solid #c9a227;
+  background: rgba(0,0,0,.35); color: #f2e6c9;
+  font-family: "楷体", "STKaiti", "华文楷体", serif;
+  font-size: 22px; letter-spacing: 6px;
+  cursor: pointer; transition: all .4s;
+}
+.enter-btn:hover { background: #c9a227; color: #1a1412; }
+
+.music-btn {
+  position: fixed; top: 24px; right: 28px; z-index: 1000;
+  padding: 8px 14px; border: 1px solid rgba(201,162,39,.5);
+  background: rgba(18,10,8,.66); color: #f0cf6a;
+  font-family: "楷体", "STKaiti", "华文楷体", serif;
+  font-size: 14px; cursor: pointer; text-shadow: 0 1px 3px rgba(0,0,0,.9);
+}
+</style>
+</head>
+<body>
+
+<!-- 音乐放在外壳里：页面在下面的 iframe 里跳转，这里始终不重新加载，所以不会断 -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="audio/music.m4a" type="audio/mp4">
+  <source src="audio/music.mp3" type="audio/mpeg">
+</audio>
+
+<iframe id="view" src="home.html" allow="autoplay"></iframe>
+
+<!-- 推门 -->
+<div id="door-screen" class="door-screen">
+  <div class="door-left"><img src="img/door-left.jpg" alt="左门图"></div>
+  <div class="door-right"><img src="img/door-right.jpg" alt="右门图"></div>
+  <button id="enterBtn" class="enter-btn">推开</button>
+</div>
+
+<button id="musicBtn" class="music-btn">♪ 音乐：关</button>
+
+<script>
+document.getElementById('enterBtn').addEventListener('click', function () {
+  var door = document.getElementById('door-screen');
+  door.classList.add('door-open');
+  setTimeout(function () { door.classList.add('hidden'); }, 1600);
+});
+</script>
+<script src="js/music.js"></script>
+</body>
+</html>
